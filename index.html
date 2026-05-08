@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Bumba Grill</title>
+
+  <!-- FONTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Rye&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+<body>
+
+<!-- =========================
+     HOME
+========================= -->
+
+<section class="page active" id="home">
+
+  <div class="hero">
+
+    <img src="./img/logo.png" class="logo">
+
+    <div class="hero-right">
+
+      <h1>BUMBA GRILL</h1>
+
+      <p>
+        O sabor que acende o arraiá 🔥
+      </p>
+
+      <div class="buttons">
+
+        <button onclick="abrirPagina('cardapio')">
+          Cardápio
+        </button>
+
+        <button onclick="abrirPagina('contato')">
+          Contato
+        </button>
+
+        <button onclick="abrirPagina('pedidos')">
+          Meus Pedidos
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     CARDÁPIO
+========================= -->
+
+<section class="page" id="cardapio">
+
+  <div class="top-bar">
+
+    <button onclick="abrirPagina('home')">
+      Voltar
+    </button>
+
+    <button onclick="abrirCarrinho()">
+      Ver Carrinho
+    </button>
+
+  </div>
+
+  <div class="titulo">
+
+    <h2>Nosso Cardápio</h2>
+
+    <p>
+      Escolha seus favoritos do arraiá 🌽
+    </p>
+
+  </div>
+
+  <!-- CATEGORIAS -->
+
+  <div class="categorias">
+
+    <button class="ativo" onclick="filtrarCategoria('todos')">
+      Todos
+    </button>
+
+    <button onclick="filtrarCategoria('Salgados')">
+      Salgados
+    </button>
+
+    <button onclick="filtrarCategoria('Doces')">
+      Doces
+    </button>
+
+    <button onclick="filtrarCategoria('Bebidas')">
+      Bebidas
+    </button>
+
+  </div>
+
+  <!-- PRODUTOS -->
+
+  <div class="produtos-grid" id="produtos"></div>
+
+</section>
+
+<!-- =========================
+     CONTATO
+========================= -->
+
+<section class="page" id="contato">
+
+  <div class="top-bar">
+
+    <button onclick="abrirPagina('home')">
+      Voltar
+    </button>
+
+  </div>
+
+  <div class="contato-box">
+
+    <h2>Contato</h2>
+
+    <p>📍 Rua do Arraiá, 123</p>
+
+    <p>📞 (11) 99999-9999</p>
+
+    <p>📧 contato@bumbagrill.com</p>
+
+    <p>⏰ 18h às 00h</p>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     PEDIDOS
+========================= -->
+
+<section class="page" id="pedidos">
+
+  <div class="top-bar">
+
+    <button onclick="abrirPagina('home')">
+      Voltar
+    </button>
+
+  </div>
+
+  <div class="pedido-box">
+
+    <h2>Meus Pedidos</h2>
+
+    <div id="lista-pedidos"></div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     MODAL
+========================= -->
+
+<div class="modal" id="modal">
+
+  <div class="modal-content">
+
+    <span class="fechar" onclick="fecharModal()">
+      ✕
+    </span>
+
+    <img id="modal-img">
+
+    <h2 id="modal-nome"></h2>
+
+    <p id="modal-desc"></p>
+
+    <!-- SABORES -->
+
+    <div id="sabores-box"></div>
+
+    <h3 id="modal-preco"></h3>
+
+    <button id="btn-add">
+      Adicionar ao Carrinho
+    </button>
+
+  </div>
+
+</div>
+
+<!-- =========================
+     CARRINHO
+========================= -->
+
+<div class="carrinho" id="carrinho">
+
+  <div class="carrinho-content">
+
+    <div class="carrinho-top">
+
+      <h2>Seu Carrinho</h2>
+
+      <button onclick="fecharCarrinho()">
+        ✕
+      </button>
+
+    </div>
+
+    <div id="itens-carrinho"></div>
+
+    <div class="pagamento">
+
+      <h3>Forma de pagamento</h3>
+
+      <select>
+        <option>Pix</option>
+        <option>Cartão</option>
+        <option>Dinheiro</option>
+      </select>
+
+    </div>
+
+    <div class="total-box">
+
+      <h2 id="total">
+        Total: R$ 0.00
+      </h2>
+
+    </div>
+
+    <button class="finalizar" onclick="finalizarPedido()">
+      Finalizar Pedido
+    </button>
+
+  </div>
+
+</div>
+
+<!-- =========================
+     SUCESSO
+========================= -->
+
+<section class="page" id="sucesso">
+
+  <div class="sucesso-container">
+
+    <div class="sucesso-card">
+
+      <div class="loader-food">
+
+        <div class="panela"></div>
+
+        <div class="fogo"></div>
+
+      </div>
+
+      <h1>
+        Pedido Enviado!
+      </h1>
+
+      <p>
+        Aguarde o preparo do seu pedido 🔥
+      </p>
+
+      <div class="status-box">
+
+        <div class="status-item ativo">
+          ✔ Pedido recebido
+        </div>
+
+        <div class="status-item ativo">
+          👨‍🍳 Em preparo
+        </div>
+
+        <div class="status-item">
+          🛵 Saiu para entrega
+        </div>
+
+      </div>
+
+      <button onclick="voltarInicio()">
+        Voltar ao início
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+  Adicionado ao carrinho com sucesso!
+</div>
+
+<script>
+
+/* =========================
+   SUPABASE
+========================= */
+
+const SUPABASE_URL = "https://qpjvocirznxsuqoaxsjv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_HE1fSwY13NKKBhtmaQA8Yg_Udbo07D_";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* =========================
+   VARIÁVEIS
+========================= */
+
+let todosProdutos = [];
+
+let carrinho = [];
+
+let produtoAtual = null;
+
+let saborSelecionado = "";
+
+/* =========================
+   NAVEGAÇÃO
+========================= */
+
+function abrirPagina(id){
+
+  document.querySelectorAll('.page')
+  .forEach(p => p.classList.remove('active'));
+
+  document.getElementById(id)
+  .classList.add('active');
+
+  if(id === 'pedidos'){
+    carregarPedidos();
+  }
+
+}
+
+/* =========================
+   CARREGAR PRODUTOS
+========================= */
+
+async function carregarProdutos(){
+
+  const { data, error } = await client
+
+  .from('produtos')
+
+  .select(`
+    *,
+    categorias (
+      nome
+    )
+  `);
+
+  if(error){
+
+    alert('Erro ao carregar produtos');
+
+    return;
+
+  }
+
+  todosProdutos = data;
+
+  renderizarProdutos(data);
+
+}
+
+/* =========================
+   RENDER PRODUTOS
+========================= */
+
+function renderizarProdutos(lista){
+
+  const produtos = document.getElementById('produtos');
+
+  produtos.innerHTML = '';
+
+  lista.forEach(produto => {
+
+    produtos.innerHTML += `
+
+      <div class="card">
+
+        <img src="${produto.imagem}">
+
+        <div class="card-body">
+
+          <small class="categoria-tag">
+            ${produto.categorias.nome}
+          </small>
+
+          <h3>${produto.nome}</h3>
+
+          <span>
+            R$ ${produto.preco}
+          </span>
+
+          <button onclick='abrirProduto(${JSON.stringify(produto)})'>
+            Ver Produto
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+}
+
+/* =========================
+   FILTRO
+========================= */
+
+function filtrarCategoria(nome){
+
+  document.querySelectorAll('.categorias button')
+  .forEach(btn => btn.classList.remove('ativo'));
+
+  event.target.classList.add('ativo');
+
+  if(nome === 'todos'){
+
+    renderizarProdutos(todosProdutos);
+
+    return;
+
+  }
+
+  const filtrados = todosProdutos.filter(produto => {
+
+    return produto.categorias.nome === nome;
+
+  });
+
+  renderizarProdutos(filtrados);
+
+}
+
+/* =========================
+   MODAL
+========================= */
+
+function abrirProduto(produto){
+
+  produtoAtual = produto;
+
+  saborSelecionado = "";
+
+  document.getElementById('modal')
+  .style.display = 'flex';
+
+  document.getElementById('modal-img')
+  .src = produto.imagem;
+
+  document.getElementById('modal-nome')
+  .innerText = produto.nome;
+
+  document.getElementById('modal-desc')
+  .innerText = produto.descricao;
+
+  document.getElementById('modal-preco')
+  .innerText = `R$ ${produto.preco}`;
+
+  const saboresBox =
+  document.getElementById('sabores-box');
+
+  saboresBox.innerHTML = '';
+
+  if(produto.sabores && produto.sabores.length > 0){
+
+    saboresBox.innerHTML = `
+
+      <p class="sabores-titulo">
+        Escolha o sabor:
+      </p>
+
+      <div class="sabores-grid">
+
+        ${produto.sabores.map(sabor => `
+
+          <button
+            class="sabor-btn"
+            onclick="selecionarSabor(this,'${sabor}')"
+          >
+            ${sabor}
+          </button>
+
+        `).join('')}
+
+      </div>
+
+    `;
+
+  }
+
+}
+
+function selecionarSabor(botao,sabor){
+
+  document.querySelectorAll('.sabor-btn')
+  .forEach(btn => btn.classList.remove('ativo'));
+
+  botao.classList.add('ativo');
+
+  saborSelecionado = sabor;
+
+}
+
+function fecharModal(){
+
+  document.getElementById('modal')
+  .style.display = 'none';
+
+}
+
+/* =========================
+   TOAST
+========================= */
+
+function mostrarToast(){
+
+  const toast = document.getElementById('toast');
+
+  toast.classList.add('show');
+
+  setTimeout(() => {
+
+    toast.classList.remove('show');
+
+  }, 2500);
+
+}
+
+/* =========================
+   CARRINHO
+========================= */
+
+function abrirCarrinho(){
+
+  document.getElementById('carrinho')
+  .style.display = 'flex';
+
+}
+
+function fecharCarrinho(){
+
+  document.getElementById('carrinho')
+  .style.display = 'none';
+
+}
+
+/* =========================
+   ADD CARRINHO
+========================= */
+
+document.getElementById('btn-add')
+
+.addEventListener('click', () => {
+
+  const itemExistente = carrinho.find(item => {
+
+    return item.id === produtoAtual.id
+    && item.sabor === saborSelecionado;
+
+  });
+
+  if(itemExistente){
+
+    itemExistente.quantidade += 1;
+
+  }
+
+  else {
+
+    carrinho.push({
+
+      ...produtoAtual,
+
+      sabor:saborSelecionado,
+
+      quantidade:1
+
+    });
+
+  }
+
+  atualizarCarrinho();
+
+  mostrarToast();
+
+  fecharModal();
+
+});
+
+/* =========================
+   ATUALIZAR CARRINHO
+========================= */
+
+function atualizarCarrinho(){
+
+  const itens = document.getElementById('itens-carrinho');
+
+  itens.innerHTML = '';
+
+  let total = 0;
+
+  carrinho.forEach(item => {
+
+    total += Number(item.preco) * item.quantidade;
+
+    itens.innerHTML += `
+
+      <div class="item-carrinho">
+
+        <img src="${item.imagem}">
+
+        <div class="infos">
+
+          <h4>${item.nome}</h4>
+
+          ${item.sabor ? `
+            <small>
+              Sabor: ${item.sabor}
+            </small>
+          ` : ''}
+
+          <p>
+            Quantidade: ${item.quantidade}
+          </p>
+
+          <span>
+            R$ ${(item.preco * item.quantidade).toFixed(2)}
+          </span>
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+  document.getElementById('total')
+  .innerText = `Total: R$ ${total.toFixed(2)}`;
+
+  salvarPedidos();
+
+}
+
+/* =========================
+   PEDIDOS
+========================= */
+
+function salvarPedidos(){
+
+  localStorage.setItem(
+    'pedidosBumba',
+    JSON.stringify(carrinho)
+  );
+
+}
+
+function carregarPedidos(){
+
+  const pedidos = JSON.parse(
+
+    localStorage.getItem('pedidosBumba')
+
+  ) || [];
+
+  const lista = document.getElementById('lista-pedidos');
+
+  lista.innerHTML = '';
+
+  pedidos.forEach(item => {
+
+    lista.innerHTML += `
+
+      <div class="pedido-item">
+
+        <img src="${item.imagem}">
+
+        <div>
+
+          <h4>${item.nome}</h4>
+
+          ${item.sabor ? `
+            <small>
+              Sabor: ${item.sabor}
+            </small>
+          ` : ''}
+
+          <p>
+            Quantidade: ${item.quantidade}
+          </p>
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+}
+
+/* =========================
+   FINALIZAR
+========================= */
+
+function finalizarPedido(){
+
+  if(carrinho.length <= 0){
+
+    alert('Seu carrinho está vazio!');
+
+    return;
+
+  }
+
+  fecharCarrinho();
+
+  abrirPagina('sucesso');
+
+}
+
+/* =========================
+   VOLTAR
+========================= */
+
+function voltarInicio(){
+
+  carrinho = [];
+
+  atualizarCarrinho();
+
+  localStorage.removeItem('pedidosBumba');
+
+  abrirPagina('home');
+
+}
+
+/* =========================
+   INICIAR
+========================= */
+
+carregarProdutos();
+
+</script>
+
+</body>
+</html>
